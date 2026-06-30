@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from api import users, tokens, tracking, blog
+from api import users, tokens, tracking, blog, algorithms, theme
 
 app = FastAPI(
     title="Bharat Next Big Elixir API",
@@ -21,6 +21,8 @@ app.include_router(users.router, prefix="/api/users", tags=["Users & Registratio
 app.include_router(tokens.router, prefix="/api/tokens", tags=["Tokens & Center Access"])
 app.include_router(tracking.router, prefix="/api/tracking", tags=["Delivery & Drone Tracking"])
 app.include_router(blog.router, prefix="/api/blog", tags=["Ayurveda Knowledge Base"])
+app.include_router(algorithms.router, prefix="/api/algorithms", tags=["Algorithms"])
+app.include_router(theme.router, prefix="/api/theme", tags=["Theme"])
 
 @app.get("/")
 def read_root():

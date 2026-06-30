@@ -6,27 +6,46 @@ import Registration from './pages/Registration';
 import CentreDetails from './pages/CentreDetails';
 import StoreAndTokens from './pages/StoreAndTokens';
 import Blog from './pages/Blog';
+import Dashboard from './pages/Dashboard';
+import AlgoSandbox from './pages/AlgoSandbox';
 
 function Navigation() {
-  const [theme, setTheme] = useState('pastel');
+  const [theme, setTheme] = useState('slate');
+  const location = useLocation();
 
   const toggleTheme = () => {
-    const newTheme = theme === 'pastel' ? 'cool-slate-black' : 'pastel';
+    const themes = ['slate', 'pastel', 'light-neon', 'dark-neon'];
+    const currentTheme = document.documentElement.getAttribute('data-theme') || 'slate';
+    const currentIndex = themes.indexOf(currentTheme);
+    const nextIndex = (currentIndex + 1) % themes.length;
+    const newTheme = themes[nextIndex];
+    
     setTheme(newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
   };
+
+  const isAyurvedaFlow = ['/ayurveda', '/register', '/centres', '/store', '/blog'].includes(location.pathname);
 
   return (
     <nav className="navbar">
       <Link to="/" className="nav-brand text-gradient">
         <Hexagon size={28} onClick={(e) => { e.preventDefault(); toggleTheme(); }} style={{ cursor: 'pointer' }} />
-        Next Big Elixir
+        Bharat NBT
       </Link>
       <div className="nav-links">
-        <Link to="/register" className="nav-link">Registration</Link>
-        <Link to="/centres" className="nav-link">Centres</Link>
-        <Link to="/store" className="nav-link">Store & Tokens</Link>
-        <Link to="/blog" className="nav-link">Blog</Link>
+        {!isAyurvedaFlow ? (
+          <>
+            <Link to="/ayurveda" className={`nav-link ${location.pathname === '/ayurveda' ? 'active' : ''}`}>Ayurveda</Link>
+            <Link to="/algo" className={`nav-link ${location.pathname === '/algo' ? 'active' : ''}`}>Algo Sandbox</Link>
+          </>
+        ) : (
+          <>
+            <Link to="/register" className={`nav-link ${location.pathname === '/register' ? 'active' : ''}`}>Registration</Link>
+            <Link to="/centres" className={`nav-link ${location.pathname === '/centres' ? 'active' : ''}`}>Centres</Link>
+            <Link to="/store" className={`nav-link ${location.pathname === '/store' ? 'active' : ''}`}>Store & Tokens</Link>
+            <Link to="/blog" className={`nav-link ${location.pathname === '/blog' ? 'active' : ''}`}>Blog</Link>
+          </>
+        )}
       </div>
     </nav>
   );
@@ -57,11 +76,13 @@ function App() {
         <Navigation />
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<Landing />} />
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/ayurveda" element={<Landing />} />
             <Route path="/register" element={<Registration />} />
             <Route path="/centres" element={<CentreDetails />} />
             <Route path="/store" element={<StoreAndTokens />} />
             <Route path="/blog" element={<Blog />} />
+            <Route path="/algo" element={<AlgoSandbox />} />
           </Routes>
         </main>
       </div>
