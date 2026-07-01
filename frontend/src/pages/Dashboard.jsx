@@ -9,7 +9,7 @@ import {
 const projects = [
   { name: "Bharat Ayurveda (Next Big Elixir)", path: "/ayurveda", icon: Leaf, color: "var(--color-mint)", desc: "Holistic healing and natural formulations." },
   { name: "Algo Sandbox Studio", path: "/algo", icon: Network, color: "var(--color-indigo)", desc: "Visual algorithmic flow builder." },
-  { name: "Next Big Cinema", icon: Film, color: "var(--color-saffron)", desc: "Revolutionizing the entertainment industry." },
+  { name: "Next Big Cinema", path: "/cinema", icon: Film, color: "var(--color-saffron)", desc: "Revolutionizing the entertainment industry." },
   { name: "Next Big Rail", icon: Train, color: "var(--color-sky)", desc: "Advanced railway networks and logistics." },
   { name: "Next Big EV", icon: Zap, color: "var(--color-mint)", desc: "Electric vehicle ecosystem and infrastructure." },
   { name: "Next Big Waste", icon: Trash, color: "var(--color-indigo)", desc: "Sustainable waste management solutions." },

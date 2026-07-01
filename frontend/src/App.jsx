@@ -7,7 +7,9 @@ import CentreDetails from './pages/CentreDetails';
 import StoreAndTokens from './pages/StoreAndTokens';
 import Blog from './pages/Blog';
 import Dashboard from './pages/Dashboard';
+import AyurvedaHub from './pages/AyurvedaHub';
 import AlgoSandbox from './pages/AlgoSandbox';
+import CinemaLayout from './pages/cinema/CinemaLayout';
 
 function Navigation() {
   const [theme, setTheme] = useState('slate');
@@ -77,12 +79,13 @@ function App() {
         <main className="main-content">
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/ayurveda" element={<Landing />} />
+            <Route path="/ayurveda" element={<AyurvedaHub />} />
             <Route path="/register" element={<Registration />} />
             <Route path="/centres" element={<CentreDetails />} />
             <Route path="/store" element={<StoreAndTokens />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/algo" element={<AlgoSandbox />} />
+            <Route path="/cinema/*" element={<CinemaLayout />} />
           </Routes>
         </main>
       </div>
