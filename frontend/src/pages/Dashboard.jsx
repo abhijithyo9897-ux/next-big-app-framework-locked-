@@ -71,12 +71,12 @@ export default function Dashboard() {
             The next big step in integrating ancient wisdom with quantum-linguistic computational architecture.
           </p>
           <div style={{ display: 'flex', gap: '1.5rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to={heroProject.path || "#"} style={{ textDecoration: 'none' }}>
+            <Link to={heroProject.path ? "/project-blog" : "#"} state={{ project: { ...heroProject, icon: undefined } }} style={{ textDecoration: 'none' }}>
               <button className="btn btn-primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem', transition: 'all 0.3s ease' }}>
                 Explore {heroProject.name.split(' (')[0]} <ArrowRight size={20} />
               </button>
             </Link>
-            <Link to="/algo" style={{ textDecoration: 'none' }}>
+            <Link to="/project-blog" state={{ project: { ...projects.find(p => p.name === "Algo Sandbox Studio"), icon: undefined } }} style={{ textDecoration: 'none' }}>
               <button className="btn btn-secondary" style={{ padding: '1rem 2rem', fontSize: '1.1rem' }}>
                 Algo Sandbox
               </button>
@@ -116,15 +116,11 @@ export default function Dashboard() {
               </div>
             );
 
-            if (proj.path) {
-              return (
-                <Link key={idx} to={proj.path} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
-                  {cardContent}
-                </Link>
-              );
-            }
-            
-            return <div key={idx} style={{ height: '100%' }}>{cardContent}</div>;
+            return (
+              <Link key={idx} to="/project-blog" state={{ project: { ...proj, icon: undefined } }} style={{ textDecoration: 'none', color: 'inherit', display: 'block', height: '100%' }}>
+                {cardContent}
+              </Link>
+            );
           })}
         </div>
       </section>

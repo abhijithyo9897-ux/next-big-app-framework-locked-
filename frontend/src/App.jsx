@@ -9,6 +9,7 @@ import Blog from './pages/Blog';
 import Dashboard from './pages/Dashboard';
 import AlgoSandbox from './pages/AlgoSandbox';
 import CinemaLayout from './pages/cinema/CinemaLayout';
+import ProjectBlog from './pages/ProjectBlog';
 
 function Navigation() {
   const [theme, setTheme] = useState('slate');
@@ -85,6 +86,7 @@ function App() {
             <Route path="/blog" element={<Blog />} />
             <Route path="/algo" element={<AlgoSandbox />} />
             <Route path="/cinema/*" element={<CinemaLayout />} />
+            <Route path="/project-blog" element={<ProjectBlog />} />
           </Routes>
         </main>
       </div>
